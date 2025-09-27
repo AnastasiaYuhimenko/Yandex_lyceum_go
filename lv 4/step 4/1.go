@@ -1,0 +1,38 @@
+package main
+
+import (
+	"reflect"
+)
+
+type Vehicle interface {
+	CalculateTravelTime(distance float64) float64
+}
+
+type Car struct {
+	Type     string
+	Speed    float64
+	FuelType string
+}
+
+type Motorcycle struct {
+	Type     string
+	Speed    float64
+	FuelType string
+}
+
+func (c Car) CalculateTravelTime(distance float64) float64 {
+	return distance / c.Speed
+}
+
+func (m Motorcycle) CalculateTravelTime(distance float64) float64 {
+	return distance / m.Speed
+}
+
+func EstimateTravelTime(vehicles []Vehicle, distance float64) map[string]float64 {
+	result := make(map[string]float64)
+	for _, v := range vehicles {
+		typ := reflect.TypeOf(v).Name()
+		result[typ] = v.CalculateTravelTime(distance)
+	}
+	return result
+}
